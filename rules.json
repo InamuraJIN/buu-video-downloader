@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://www.tiktok.com/"
+        }
+      ]
+    },
+    "condition": {
+      "regexFilter": "^https://([^/]+\\.(tiktokcdn(-us)?|tiktokv)\\.(com|us)|v[0-9a-z-]+\\.tiktok\\.com|[^/]+\\.byteoversea\\.com)/",
+      "resourceTypes": [
+        "other",
+        "xmlhttprequest",
+        "media",
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://www.pornhub.com/"
+        }
+      ]
+    },
+    "condition": {
+      "resourceTypes": [
+        "xmlhttprequest",
+        "main_frame",
+        "media",
+        "other"
+      ],
+      "requestDomains": [
+        "phncdn.com"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://www.redtube.com/"
+        }
+      ]
+    },
+    "condition": {
+      "resourceTypes": [
+        "xmlhttprequest",
+        "main_frame",
+        "media",
+        "other"
+      ],
+      "requestDomains": [
+        "rdtcdn.com"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://xhamster.com/"
+        }
+      ]
+    },
+    "condition": {
+      "resourceTypes": [
+        "xmlhttprequest",
+        "main_frame",
+        "media",
+        "other"
+      ],
+      "requestDomains": [
+        "xhcdn.com",
+        "xhpingcdn.com",
+        "ahcdn.com"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://www.tokyomotion.net/"
+        }
+      ]
+    },
+    "condition": {
+      "resourceTypes": [
+        "xmlhttprequest",
+        "main_frame",
+        "media",
+        "other"
+      ],
+      "regexFilter": "^https://(www\\d+\\.tokyomotion\\.net/|www\\.tokyomotion\\.net/vsrc/)"
+    }
+  }
+]

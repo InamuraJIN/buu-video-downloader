@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Video Downloader</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d8dee4; --card: #f6f8fa; --card-hover: #eaeef2; --accent: #0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14181d; --fg: #e6edf3; --muted: #9198a1; --line: #323a44; --card: #1c222a; --card-hover: #262d37; --accent: #4493f8; }
+  }
+  body { width: 340px; transition: width .12s; margin: 0; padding: 12px 14px 14px; font: 13px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif; color: var(--fg); background: var(--bg); }
+  h2 { font-size: 13px; margin: 16px 0 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .row label { width: 92px; flex: none; color: var(--muted); }
+  select, input[type=number], input[type=text], input[type=password] { padding: 3px 6px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  input[type=number] { width: 80px; }
+  input[type=range] { flex: 1; }
+  .val { width: 36px; text-align: right; }
+  .admrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--line, #ddd); }
+  .admrow img, .admnothumb { width: 64px; height: 36px; object-fit: cover; border-radius: 4px; background: #8884; }
+  .admtxt { flex: 1; min-width: 120px; font-size: 12px; }
+  .admrow input[type=text] { width: 130px; }
+  .hint { color: var(--muted); font-size: 11px; margin: 4px 0 0; }
+  .opt { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  button { margin-top: 10px; padding: 5px 12px; font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  button:hover { background: var(--card-hover); }
+  nav { display: flex; gap: 4px; margin-bottom: 12px; padding: 3px; background: var(--card); border-radius: 10px; }
+  nav button { margin: 0; flex: 1; padding: 5px 0; border: 0; background: none; border-radius: 8px; color: var(--muted); font-weight: 600; }
+  nav button.on { background: var(--accent); color: #fff; }
+  section[hidden] { display: none; }
+
+  /* home tiles */
+  #homes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile { display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 10px; text-align: left; font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 12px; transition: transform .12s, background .12s, border-color .12s; }
+  .tile:hover { transform: translateY(-1px); background: var(--card-hover); border-color: var(--accent); }
+  .ico { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.5px; overflow: hidden; }
+  .terms { font-size: 11px; line-height: 1.55; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; }
+  .terms p { margin: 6px 0; }
+  .agree { margin-top: 10px; font-size: 13px; }
+  .consentActions { display: flex; gap: 8px; margin-top: 18px; }
+  .consentActions button { margin-top: 0; }
+  .btnPrimary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+  .btnPrimary:hover { filter: brightness(1.08); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .ico img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .tile span.nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .empty { grid-column: 1 / -1; color: var(--muted); text-align: center; padding: 14px 0; }
+
+  /* settings */
+  .srow { display: flex; align-items: center; gap: 6px; margin: 5px 0; }
+  .srow .nm { width: 86px; flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .srow input[type=text] { flex: 1; min-width: 0; }
+  .srow button { margin: 0; padding: 2px 8px; }
+  .add { display: flex; gap: 6px; }
+  .add input { flex: 1; min-width: 0; }
+  .add button { margin: 0; }
+  #addMsg { min-height: 1.4em; }
+  body.wide { width: 560px; }
+</style>
+</head>
+<body>
+  <nav id="tabs"><button type="button" data-tab="view" class="on">ランキング</button><button type="button" data-tab="home">サイト</button><button type="button" data-tab="set">設定</button>
+</nav>
+
+  <section id="tab-view">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 6px"><button id="openRanking" type="button">別タブで開く</button><label style="display:flex;align-items:center;gap:6px;font-size:12px">サムネの大きさ<input id="thumbW" type="range" min="60" max="400" step="10" value="150" style="width:110px"></label><label style="display:flex;align-items:center;gap:6px;font-size:12px">音量<input id="videoVol" type="range" min="0" max="100" step="5" value="100" style="width:90px"></label></div>
+    <iframe id="rankFrame" title="ランキング" style="width:100%;height:480px;border:0;border-radius:10px;background:var(--card)"></iframe>
+  </section>
+
+  <section id="tab-home" hidden>
+    <div id="homes"></div>
+    <p class="hint">押すと、現在のタブでそのサイトを開きます。</p>
+  </section>
+
+  <section id="tab-set" hidden>
+    <div id="consentBox">
+      <h2 id="consentTitle">ご利用の開始</h2>
+      <p class="storeonly" hidden>参加すると、ダウンロード時に下記の情報を送信し、ランキングタブが使えるようになります。オフにするといつでも止められ、送信も閲覧も止まります。</p>
+      <div class="terms" id="termsText">
+        <p><b>ダウンロード時の情報：</b>ランダムID・サイト名・投稿ID・サムネイルのリンク・動画ファイルの直リンクを送信します。個人の特定につながる情報は送りません。</p>
+        <p>不正防止のため、接続元IPアドレスは復元できない形（ハッシュ値）にして当日分のみ保存し、翌日以降に削除します。</p>
+        <p>削除できるのはランキングに表示する動画の直リンクのみです。動画ファイルそのものは各プラットフォーム（X・Instagram・Threads・TikTok など）のサーバー上にあり、当アドオンは動画の収集・保存・アップロードを一切行いません。</p>
+        <p>ランキングはダウンロードされた動画の集計であり、成人向けの内容が含まれる場合があります。このアドオンの使用時点で、18歳以上（居住国で成人とされる年齢以上）であること、および匿名でダウンロードした動画（サムネイルを含む）がランキングに表示されることを確認したものとみなされます（ランキングページの利用規約に従います）。</p>
+        <p class="storeonly" hidden>ユーザーのダウンロードを集計しているため、不適切な動画が含まれる場合があります。発見した場合は報告してください。</p>
+      </div>
+      <label class="opt agree"><input id="rankingEnabled" type="checkbox"> <b id="agreeLabel">同意して利用を開始</b></label>
+      <p id="rankingMsg" class="hint"></p>
+      <div class="consentActions">
+        <button id="viewTerms" type="button">規約を見る</button>
+        <button id="startUse" type="button" class="btnPrimary" disabled>利用を開始</button>
+      </div>
+    </div>
+
+    <h2>表示</h2>
+    <label class="opt"><input id="showRanking" type="checkbox"> <b>ランキングタブを表示する</b></label>
+
+    <h2>ボタン</h2>
+    <div class="row">
+      <label for="size">ボタンサイズ</label>
+      <input id="size" type="range" min="12" max="64" step="1">
+      <span id="sizeVal" class="val"></span>
+    </div>
+    <div class="row"><label for="corner">基準位置</label><select id="corner"></select></div>
+    <div class="row"><label for="dx">横の余白</label><input id="dx" type="range" min="0" max="64" step="1"><span id="dxVal" class="val"></span></div>
+    <div class="row"><label for="dy">縦の余白</label><input id="dy" type="range" min="0" max="64" step="1"><span id="dyVal" class="val"></span></div>
+    <p class="hint">全サイト共通です。動画の上に表示される ⬇ / ボタンに反映されます。</p>
+    <button id="reset" type="button">ボタン設定を初期値に戻す</button>
+
+    <h2>サイトの表示とホームURL</h2>
+    <div id="setList"></div>
+    <p id="setMsg" class="hint"></p>
+    <button id="setReset" type="button">表示とホームURLを初期値に戻す</button>
+
+
+  </section>
+
+
+  <script src="extractors.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

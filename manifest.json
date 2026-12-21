@@ -1,0 +1,114 @@
+{
+  "manifest_version": 3,
+  "name": "Buu Video Downloader Full",
+  "version": "2.1.1",
+  "description": "X・Instagram・Threads・YouTube・TikTok・Tumblr・Imgur ほか対応サイトの動画を、ダウンロードまたは直リンクURLのコピー（複数動画は選択式）",
+  "permissions": [
+    "downloads",
+    "clipboardWrite",
+    "declarativeNetRequest",
+    "storage",
+    "offscreen",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://video.twimg.com/*",
+    "https://cdn.syndication.twimg.com/*",
+    "https://www.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*",
+    "https://www.threads.net/*",
+    "https://www.threads.com/*",
+    "https://www.youtube.com/*",
+    "https://youtubei.googleapis.com/*",
+    "https://*.googlevideo.com/*",
+    "https://www.tiktok.com/*",
+    "https://*.tiktok.com/*",
+    "https://*.tiktokcdn.com/*",
+    "https://*.tiktokcdn-us.com/*",
+    "https://*.tiktokv.com/*",
+    "https://*.phncdn.com/*",
+    "https://*.rdtcdn.com/*",
+    "https://*.xhcdn.com/*",
+    "https://*.xhpingcdn.com/*",
+    "https://*.ahcdn.com/*",
+    "https://*.tokyomotion.net/*",
+    "https://*.tokyo-motion.net/*",
+    "https://video-dl-ranking.buugraphic.workers.dev/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "tiktok_referer",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://www.instagram.com/*",
+        "https://www.threads.net/*",
+        "https://www.threads.com/*",
+        "https://www.youtube.com/*",
+        "https://www.tiktok.com/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://www.instagram.com/*",
+        "https://www.threads.net/*",
+        "https://www.threads.com/*",
+        "https://www.youtube.com/*",
+        "https://www.tiktok.com/*",
+        "https://*.pornhub.com/*",
+        "https://*.xvideos.com/*",
+        "https://*.xhamster.com/*",
+        "https://*.xhamster2.com/*",
+        "https://*.xhamster3.com/*",
+        "https://*.redtube.com/*",
+        "https://*.tokyomotion.net/*",
+        "https://*.tumblr.com/*",
+        "https://*.imgur.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "Buu Video Downloader Full",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon/icon16.png",
+      "32": "icon/icon32.png",
+      "48": "icon/icon48.png",
+      "128": "icon/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon/icon16.png",
+    "32": "icon/icon32.png",
+    "48": "icon/icon48.png",
+    "128": "icon/icon128.png"
+  }
+}
