@@ -38,6 +38,9 @@
   .terms p { margin: 6px 0; }
   .agree { margin-top: 10px; font-size: 13px; }
   .consentActions { display: flex; gap: 8px; margin-top: 18px; }
+  .consentActions .btnPrimary { margin-left: auto; }
+  nav[hidden] { display: none; }
+  body.gate #tab-set > :not(#consentBox) { display: none; }
   .consentActions button { margin-top: 0; }
   .btnPrimary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
   .btnPrimary:hover { filter: brightness(1.08); }

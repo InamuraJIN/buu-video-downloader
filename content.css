@@ -11,6 +11,9 @@ article:has([data-testid="videoPlayer"]) {
 .xvd-abs {
   position: absolute !important;
   z-index: 99999 !important;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .xvd-float {
@@ -210,4 +213,3 @@ article:has([data-testid="videoPlayer"]) {
   font: 600 12px system-ui, sans-serif;
 }
 
-html[data-xvd-off] .xvd-box { display: none !important; }
