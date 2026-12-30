@@ -1,6 +1,6 @@
 # Buu Video Downloader Full（完全版）
 
-X・Instagram・Threads・YouTube・TikTok・Tumblr・Imgur・Pornhub・XVideos・xHamster・RedTube・Tokyo Motion の動画を、ワンクリックでダウンロードする Chrome 拡張機能です（複数動画は選択式）。
+X・Instagram・Threads・YouTube・TikTok・Tumblr・Imgur...等の動画を、ワンクリックでダウンロードする Chrome 拡張機能です（複数動画は選択式）。
 
 ## インストール（開発者モード）
 1. [Releases](../../releases) から最新の ZIP をダウンロードして展開
