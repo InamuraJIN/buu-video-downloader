@@ -164,3 +164,18 @@ html { scrollbar-gutter: stable; }
 .vtime { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .vfs { padding: 0 6px; border: 0; background: none; color: #fff; font-size: 14px; }
 .vid { cursor: pointer; }
+
+
+/* 表示形式: grid = square crops, list = one column (masonry is the default above) */
+.sqgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--thumbw, 150px), 1fr)); gap: 10px; }
+.sqgrid .card { margin: 0; }
+.sqgrid .cardthumb.media { aspect-ratio: 1 / 1; min-height: 0; overflow: hidden; }
+.sqgrid .cardthumb.media img, .sqgrid .cardthumb.media video { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.sqgrid .cardthumb.media video { object-fit: contain; }
+.onecol { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.onecol .card { margin: 0; }
+.card { position: relative; }
+.card .rk { position: absolute; bottom: 8px; left: 8px; z-index: 2; min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: rgba(0, 0, 0, .65); color: #fff; font-size: 12px; font-weight: 700; text-align: center; pointer-events: none; }
+.onecol .cardthumb.media { aspect-ratio: 1 / 1; min-height: 0; overflow: hidden; }
+.onecol .cardthumb.media img, .onecol .cardthumb.media video { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.onecol .cardthumb.media video { object-fit: contain; }

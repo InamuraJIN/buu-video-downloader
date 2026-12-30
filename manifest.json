@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Buu Video Downloader Full",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "X・Instagram・Threads・YouTube・TikTok・Tumblr・Imgur ほか対応サイトの動画を、ダウンロードまたは直リンクURLのコピー（複数動画は選択式）",
   "permissions": [
     "downloads",
